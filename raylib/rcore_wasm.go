@@ -2130,7 +2130,7 @@ func IsImageValid(image *Image) bool {
 
 // UnloadImage - Unload image from CPU memory (RAM)
 func UnloadImage(image *Image) {
-	_, fl := unloadImage.Call(image)
+	_, fl := unloadImage.Call(wasm.Struct(*image))
 	wasm.Free(fl...)
 }
 
